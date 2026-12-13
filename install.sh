@@ -12,7 +12,6 @@ set -euo pipefail
 
 REPO_URL="https://github.com/alraro/dotfiles.git"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/projects/dotfiles}"
-GIT_EMAIL="hello@alfonsoramos.dev"
 
 # System packages (apt).
 APT_PACKAGES=(
@@ -73,10 +72,9 @@ clone_repo() {
     git clone "$REPO_URL" "$DOTFILES_DIR"
     ok "Cloned into $DOTFILES_DIR"
   fi
-  # Repo-local settings: public commit email + secret-scanning hook.
-  git -C "$DOTFILES_DIR" config user.email "$GIT_EMAIL"
+  # Secret-scanning pre-commit hook.
   git -C "$DOTFILES_DIR" config core.hooksPath .githooks
-  ok "Commit email and pre-commit hook configured"
+  ok "Pre-commit hook configured"
 }
 
 install_font() {
