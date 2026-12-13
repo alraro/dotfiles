@@ -21,6 +21,8 @@ APT_PACKAGES=(
   emacs-pgtk    # Emacs with native Wayland (pure GTK) support
   ghostty       # terminal emulator
   gitleaks      # secret scanner used by the pre-commit hook
+  ripgrep       # fast grep, used by Emacs (consult-ripgrep)
+  fd-find       # fast find, used by Emacs (consult-fd)
   fontconfig
   xz-utils
 )
