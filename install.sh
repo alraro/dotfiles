@@ -57,7 +57,9 @@ install_apt_packages() {
   if ((${#missing[@]})); then
     info "Installing: ${missing[*]}"
     sudo apt-get update -qq
-    sudo apt-get install -y "${missing[@]}"
+    # --no-install-recommends: otherwise emacs-bin-common -> mailutils pulls in
+    # a full mail server (postfix) with an interactive setup dialog.
+    sudo apt-get install -y --no-install-recommends "${missing[@]}"
   fi
   ok "All system packages present"
 }
