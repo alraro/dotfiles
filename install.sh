@@ -27,7 +27,9 @@ APT_PACKAGES=(
 
 # Config packages: top-level folders of this repo, each one mirroring $HOME.
 # e.g. emacs/.config/emacs/init.el  ->  ~/.config/emacs/init.el
-STOW_PACKAGES=()
+STOW_PACKAGES=(
+  emacs
+)
 
 NERD_FONT="JetBrainsMono"
 NERD_FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${NERD_FONT}.tar.xz"
@@ -99,8 +101,16 @@ link_configs() {
     ok "Nothing to link yet"
     return
   fi
+  # Emacs prefers ~/.emacs.d over ~/.config/emacs. A bare ~/.emacs.d (just
+  # caches from running Emacs before this config existed) would hide ours.
+  if [[ -d "$HOME/.emacs.d" && ! -e "$HOME/.emacs.d/init.el" ]]; then
+    mv "$HOME/.emacs.d" "$HOME/.emacs.d.bak.$(date +%s)"
+    ok "Moved stale ~/.emacs.d out of the way"
+  fi
   for pkg in "${STOW_PACKAGES[@]}"; do
-    stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$pkg"
+    # --no-folding: link individual files, so runtime state (packages,
+    # caches) is written to a real ~/.config/... directory, not the repo.
+    stow --dir="$DOTFILES_DIR" --target="$HOME" --no-folding --restow "$pkg"
     ok "$pkg"
   done
 }
