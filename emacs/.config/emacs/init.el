@@ -14,6 +14,7 @@
 
 ;; `use-package' ships with Emacs.  `:ensure t' installs a package from the
 ;; archives the first time Emacs starts on a new machine.
+(setq use-package-enable-imenu-support t) ; list use-package blocks in M-g i
 (require 'use-package)
 (setq use-package-always-ensure nil)    ; opt in per package
 
