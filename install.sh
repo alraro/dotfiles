@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+#
+# dotfiles bootstrap — Ubuntu only.
+#
+#   curl -fsSL https://raw.githubusercontent.com/alraro/dotfiles/main/install.sh | bash
+#
+# Idempotent: run it as many times as you like. It installs whatever is
+# missing, clones the repo if needed and (re)links every config package
+# into $HOME with GNU Stow. Nothing that is already in place is touched.
+
+set -euo pipefail
+
+REPO_URL="https://github.com/alraro/dotfiles.git"
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/projects/dotfiles}"
+GIT_EMAIL="hello@alfonsoramos.dev"
+
+# System packages (apt).
+APT_PACKAGES=(
+  git
+  curl
+  stow          # symlinks each config package into $HOME
+  emacs-pgtk    # Emacs with native Wayland (pure GTK) support
+  ghostty       # terminal emulator
+  gitleaks      # secret scanner used by the pre-commit hook
+  fontconfig
+  xz-utils
+)
+
+# Config packages: top-level folders of this repo, each one mirroring $HOME.
+# e.g. emacs/.config/emacs/init.el  ->  ~/.config/emacs/init.el
+STOW_PACKAGES=()
+
+NERD_FONT="JetBrainsMono"
+NERD_FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${NERD_FONT}.tar.xz"
+
+# ---------------------------------------------------------------------------
+
+info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+ok()   { printf '\033[1;32m ✓\033[0m %s\n' "$*"; }
+die()  { printf '\033[1;31m ✗\033[0m %s\n' "$*" >&2; exit 1; }
+
+check_os() {
+  [[ -r /etc/os-release ]] || die "Cannot detect the OS."
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  [[ "${ID:-}" == "ubuntu" ]] || die "This script only supports Ubuntu (found: ${ID:-unknown})."
+  ok "Ubuntu ${VERSION_ID:-}"
+}
+
+install_apt_packages() {
+  info "System packages"
+  local missing=()
+  for pkg in "${APT_PACKAGES[@]}"; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" \
+      || missing+=("$pkg")
+  done
+  if ((${#missing[@]})); then
+    info "Installing: ${missing[*]}"
+    sudo apt-get update -qq
+    sudo apt-get install -y "${missing[@]}"
+  fi
+  ok "All system packages present"
+}
+
+clone_repo() {
+  info "Repository"
+  if [[ -d "$DOTFILES_DIR/.git" ]]; then
+    ok "Already at $DOTFILES_DIR"
+  else
+    mkdir -p "$(dirname "$DOTFILES_DIR")"
+    git clone "$REPO_URL" "$DOTFILES_DIR"
+    ok "Cloned into $DOTFILES_DIR"
+  fi
+  # Repo-local settings: public commit email + secret-scanning hook.
+  git -C "$DOTFILES_DIR" config user.email "$GIT_EMAIL"
+  git -C "$DOTFILES_DIR" config core.hooksPath .githooks
+  ok "Commit email and pre-commit hook configured"
+}
+
+install_font() {
+  info "Fonts"
+  if fc-list | grep -qi "${NERD_FONT} Nerd Font"; then
+    ok "${NERD_FONT} Nerd Font already installed"
+    return
+  fi
+  local dest="$HOME/.local/share/fonts/${NERD_FONT}NerdFont" tmp
+  tmp="$(mktemp -d)"
+  curl -fsSL "$NERD_FONT_URL" -o "$tmp/font.tar.xz"
+  mkdir -p "$dest"
+  tar -xJf "$tmp/font.tar.xz" -C "$dest"
+  rm -rf "$tmp"
+  fc-cache -f >/dev/null
+  ok "${NERD_FONT} Nerd Font installed"
+}
+
+link_configs() {
+  info "Config links"
+  if ((${#STOW_PACKAGES[@]} == 0)); then
+    ok "Nothing to link yet"
+    return
+  fi
+  for pkg in "${STOW_PACKAGES[@]}"; do
+    stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$pkg"
+    ok "$pkg"
+  done
+}
+
+main() {
+  check_os
+  install_apt_packages
+  clone_repo
+  install_font
+  link_configs
+  info "Done."
+}
+
+main "$@"

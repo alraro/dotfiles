@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Block any commit that contains something that looks like a secret.
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed. Run ./install.sh first." >&2
+  exit 1
+fi
+
+# `protect --staged` works on every gitleaks 8.x release
+# (newer ones also accept `gitleaks git --pre-commit --staged`).
+gitleaks protect --staged --redact --verbose

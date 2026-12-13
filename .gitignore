@@ -1,0 +1,29 @@
+# Machine-local overrides and secrets — never committed.
+# Put API keys, private hosts, etc. in a file named `local.*` or `*.local`.
+local.*
+*.local
+.env
+.env.*
+
+# Emacs runtime state (packages, caches, history).
+emacs/.config/emacs/elpa/
+emacs/.config/emacs/eln-cache/
+emacs/.config/emacs/tree-sitter/
+emacs/.config/emacs/auto-save-list/
+emacs/.config/emacs/transient/
+emacs/.config/emacs/var/
+emacs/.config/emacs/recentf
+emacs/.config/emacs/savehist
+emacs/.config/emacs/history
+emacs/.config/emacs/bookmarks
+emacs/.config/emacs/projects
+emacs/.config/emacs/custom.el
+emacs/.config/emacs/.cache/
+
+# fish runtime state.
+fish/.config/fish/fish_variables
+
+# Editor backups and lock files.
+*~
+\#*\#
+.#*

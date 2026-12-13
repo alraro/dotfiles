@@ -1,0 +1,72 @@
+<div align="center">
+
+# dotfiles
+
+**A keyboard-driven, terminal-first development setup for Ubuntu.**
+Emacs as the universal editor, Ghostty as the terminal, one command to rebuild it all on any machine.
+
+![Ubuntu](https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&logoColor=white)
+![Emacs](https://img.shields.io/badge/Emacs-30-7F5AB6?logo=gnuemacs&logoColor=white)
+![Ghostty](https://img.shields.io/badge/terminal-Ghostty-3551F3)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+---
+
+## Install
+
+On a fresh Ubuntu machine:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alraro/dotfiles/main/install.sh | bash
+```
+
+Or, if you prefer to read before you run:
+
+```bash
+git clone https://github.com/alraro/dotfiles.git ~/projects/dotfiles
+~/projects/dotfiles/install.sh
+```
+
+The script is **idempotent** — re-run it any time to pick up new packages or configs. It:
+
+1. installs the system packages it needs (`apt`),
+2. clones this repo to `~/projects/dotfiles` (override with `DOTFILES_DIR`),
+3. installs the JetBrains Mono Nerd Font,
+4. links every config package into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/).
+
+## What's inside
+
+| Component | Choice | Status |
+| --- | --- | --- |
+| Editor | [GNU Emacs](https://www.gnu.org/software/emacs/) 30 (pgtk, native Wayland) | installed, config in progress |
+| Terminal | [Ghostty](https://ghostty.org/) | installed |
+| Font | [JetBrains Mono Nerd Font](https://www.nerdfonts.com/) | installed |
+| Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook | active |
+
+## Layout
+
+Each top-level folder is a **Stow package** that mirrors `$HOME`:
+
+```
+dotfiles/
+├── emacs/
+│   └── .config/emacs/init.el   →  ~/.config/emacs/init.el
+├── install.sh
+└── .githooks/pre-commit
+```
+
+`stow emacs` symlinks the files into place, so editing `~/.config/emacs/init.el`
+edits the file in this repo.
+
+## Machine-local settings
+
+Anything private or machine-specific (API keys, private hosts…) goes in a file
+named `local.*` or `*.local` next to the config that loads it. Those files are
+git-ignored, and a [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook
+blocks any commit that looks like it contains a secret.
+
+## License
+
+[MIT](LICENSE)
