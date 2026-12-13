@@ -30,8 +30,8 @@
 
 (set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :height 120)
 
-;; Built-in, high-contrast themes.  Try others live with M-x consult-theme.
-(load-theme 'modus-vivendi t)
+;; A built-in theme.  Try others live with M-x consult-theme.
+(load-theme 'misterioso t)
 
 ;; Line numbers in code, column number in the mode line, current line highlighted.
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
