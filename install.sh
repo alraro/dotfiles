@@ -33,6 +33,8 @@ APT_PACKAGES=(
   tealdeer      # tldr: short, example-based man pages
   git-delta     # pretty git diffs (pager configured in git/)
   btop          # system monitor
+  du-dust       # dust: disk usage per folder (modern du)
+  duf           # free space per disk (modern df)
   fontconfig
   xz-utils
 )

@@ -44,7 +44,7 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 | Editor | [GNU Emacs](https://www.gnu.org/software/emacs/) 30 (pgtk, native Wayland) | installed, config in progress |
 | Terminal | [Ghostty](https://ghostty.org/) | configured |
 | Shell | [fish](https://fishshell.com/) + [Starship](https://starship.rs/) prompt | configured |
-| CLI tools | [zoxide](https://github.com/ajeetdsouza/zoxide) (`cd`), [eza](https://eza.rocks/) (`ls`), [bat](https://github.com/sharkdp/bat) (`cat`), [fzf](https://github.com/junegunn/fzf), [btop](https://github.com/aristocratos/btop) (`top`), [tldr](https://github.com/tealdeer-rs/tealdeer), [delta](https://github.com/dandavison/delta) (git diffs), ripgrep, fd | installed |
+| CLI tools | [zoxide](https://github.com/ajeetdsouza/zoxide) (`cd`), [eza](https://eza.rocks/) (`ls`), [bat](https://github.com/sharkdp/bat) (`cat`), [fzf](https://github.com/junegunn/fzf), [btop](https://github.com/aristocratos/btop) (`top`), [dust](https://github.com/bootandy/dust) (`du`), [duf](https://github.com/muesli/duf) (`df`), [tldr](https://github.com/tealdeer-rs/tealdeer), [delta](https://github.com/dandavison/delta) (git diffs), ripgrep, fd | installed |
 | Font | [JetBrains Mono Nerd Font](https://www.nerdfonts.com/) | installed |
 | Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook | active |
 
