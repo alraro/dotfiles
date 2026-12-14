@@ -12,4 +12,6 @@ if status is-interactive
     alias cat 'batcat --paging=never'
     alias fd fdfind
     alias top btop
+    alias du dust
+    alias df duf
 end
