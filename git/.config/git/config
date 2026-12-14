@@ -1,0 +1,10 @@
+# Read alongside ~/.gitconfig, which keeps the identity (name/email).
+[core]
+    pager = delta
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true       # n / N jump between files in a diff
+    line-numbers = true
+[merge]
+    conflictStyle = zdiff3

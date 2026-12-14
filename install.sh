@@ -30,6 +30,9 @@ APT_PACKAGES=(
   eza           # modern ls
   bat           # cat with syntax highlighting (binary: batcat)
   fzf           # fuzzy finder (Ctrl+R, Ctrl+T)
+  tealdeer      # tldr: short, example-based man pages
+  git-delta     # pretty git diffs (pager configured in git/)
+  btop          # system monitor
   fontconfig
   xz-utils
 )
@@ -41,6 +44,7 @@ STOW_PACKAGES=(
   ghostty
   fish
   starship
+  git
 )
 
 NERD_FONT="JetBrainsMono"
@@ -140,9 +144,16 @@ set_default_terminal() {
   ok "Ghostty"
 }
 
+update_tldr() {
+  info "tldr pages"
+  tldr --update >/dev/null
+  ok "Cache updated"
+}
+
 main() {
   check_os
   install_apt_packages
+  update_tldr
   clone_repo
   install_font
   link_configs

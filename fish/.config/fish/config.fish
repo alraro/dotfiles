@@ -11,4 +11,5 @@ if status is-interactive
     alias tree 'eza --tree --icons'
     alias cat 'batcat --paging=never'
     alias fd fdfind
+    alias top btop
 end
