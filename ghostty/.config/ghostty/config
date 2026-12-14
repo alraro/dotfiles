@@ -1,0 +1,11 @@
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+theme = Catppuccin Mocha
+
+window-padding-x = 8
+window-padding-y = 8
+
+# Open fish here instead of changing the login shell: bash stays the default.
+command = /usr/bin/fish
+
+copy-on-select = clipboard
