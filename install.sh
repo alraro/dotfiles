@@ -39,6 +39,7 @@ STOW_PACKAGES=(
   emacs
   ghostty
   fish
+  starship
 )
 
 NERD_FONT="JetBrainsMono"
@@ -125,12 +126,24 @@ link_configs() {
   done
 }
 
+set_default_terminal() {
+  info "Default terminal"
+  # Ctrl+Alt+T runs xdg-terminal-exec, which reads these lists (first match wins).
+  local f
+  for f in xdg-terminals.list ubuntu-xdg-terminals.list \
+           gnome-xdg-terminals.list GNOME-xdg-terminals.list; do
+    printf 'com.mitchellh.ghostty.desktop\n' > "$HOME/.config/$f"
+  done
+  ok "Ghostty"
+}
+
 main() {
   check_os
   install_apt_packages
   clone_repo
   install_font
   link_configs
+  set_default_terminal
   info "Done."
 }
 

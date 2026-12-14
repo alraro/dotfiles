@@ -1,0 +1,3 @@
+# Hide the active gcloud account (an email) from the prompt.
+[gcloud]
+disabled = true

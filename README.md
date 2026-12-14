@@ -34,7 +34,8 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 1. installs the system packages it needs (`apt`),
 2. clones this repo to `~/projects/dotfiles` (override with `DOTFILES_DIR`),
 3. installs the JetBrains Mono Nerd Font,
-4. links every config package into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/).
+4. links every config package into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/),
+5. makes Ghostty the default terminal (Ctrl+Alt+T).
 
 ## What's inside
 
@@ -59,6 +60,8 @@ dotfiles/
 │   └── .config/ghostty/config  →  ~/.config/ghostty/config
 ├── fish/
 │   └── .config/fish/config.fish →  ~/.config/fish/config.fish
+├── starship/
+│   └── .config/starship.toml   →  ~/.config/starship.toml
 ├── install.sh
 └── .githooks/pre-commit
 ```
