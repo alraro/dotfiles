@@ -2,7 +2,7 @@ if status is-interactive
     set -g fish_greeting
 
     starship init fish | source
-    zoxide init fish | source   # z <dir>, zi for interactive pick
+    zoxide init fish --cmd cd | source   # cd jumps by frecency, cdi to pick
     fzf --fish | source         # Ctrl+R history, Ctrl+T files, Alt+C cd
 
     alias ls 'eza --icons --group-directories-first'
