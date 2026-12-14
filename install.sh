@@ -23,6 +23,12 @@ APT_PACKAGES=(
   gitleaks      # secret scanner used by the pre-commit hook
   ripgrep       # fast grep, used by Emacs (consult-ripgrep)
   fd-find       # fast find, used by Emacs (consult-fd)
+  fish          # interactive shell, launched by Ghostty
+  starship      # prompt
+  zoxide        # smarter cd (z)
+  eza           # modern ls
+  bat           # cat with syntax highlighting (binary: batcat)
+  fzf           # fuzzy finder (Ctrl+R, Ctrl+T)
   fontconfig
   xz-utils
 )
@@ -31,6 +37,8 @@ APT_PACKAGES=(
 # e.g. emacs/.config/emacs/init.el  ->  ~/.config/emacs/init.el
 STOW_PACKAGES=(
   emacs
+  ghostty
+  fish
 )
 
 NERD_FONT="JetBrainsMono"
