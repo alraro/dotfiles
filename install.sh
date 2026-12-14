@@ -10,7 +10,8 @@
 
 set -euo pipefail
 
-REPO_URL="https://github.com/alraro/dotfiles.git"
+REPO_URL="https://github.com/alraro/dotfiles.git"     # clone: works without SSH keys
+REPO_PUSH_URL="git@github.com:alraro/dotfiles.git"    # push: over SSH
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/projects/dotfiles}"
 
 # System packages (apt).
@@ -85,6 +86,8 @@ clone_repo() {
     git clone "$REPO_URL" "$DOTFILES_DIR"
     ok "Cloned into $DOTFILES_DIR"
   fi
+  git -C "$DOTFILES_DIR" remote set-url --push origin "$REPO_PUSH_URL"
+  ok "Push over SSH"
   # Secret-scanning pre-commit hook.
   git -C "$DOTFILES_DIR" config core.hooksPath .githooks
   ok "Pre-commit hook configured"
