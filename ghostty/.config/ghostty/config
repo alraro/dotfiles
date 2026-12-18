@@ -9,3 +9,6 @@ window-padding-y = 8
 command = /usr/bin/fish
 
 copy-on-select = clipboard
+
+# Wipe the screen and the scrollback (ctrl+l in fish clears only the screen).
+keybind = ctrl+shift+k=clear_screen

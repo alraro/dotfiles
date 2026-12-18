@@ -8,3 +8,17 @@
     line-numbers = true
 [merge]
     conflictStyle = zdiff3
+[init]
+    defaultBranch = main
+[push]
+    autoSetupRemote = true   # first push of a new branch sets its upstream
+[fetch]
+    prune = true             # drop remote branches deleted upstream
+[pull]
+    rebase = true
+[rebase]
+    autoStash = true         # stash uncommitted changes around a rebase
+[rerere]
+    enabled = true           # remember conflict resolutions and reuse them
+[diff]
+    algorithm = histogram
