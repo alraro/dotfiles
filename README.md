@@ -45,7 +45,7 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 | Terminal | [Ghostty](https://ghostty.org/) | configured |
 | Shell | [fish](https://fishshell.com/) + [Starship](https://starship.rs/) prompt | configured |
 | CLI tools | [zoxide](https://github.com/ajeetdsouza/zoxide) (`cd`), [eza](https://eza.rocks/) (`ls`), [bat](https://github.com/sharkdp/bat) (`cat`), [fzf](https://github.com/junegunn/fzf), [btop](https://github.com/aristocratos/btop) (`top`), [dust](https://github.com/bootandy/dust) (`du`), [duf](https://github.com/muesli/duf) (`df`), [tldr](https://github.com/tealdeer-rs/tealdeer), [delta](https://github.com/dandavison/delta) (git diffs), ripgrep, fd | installed |
-| Shell shortcuts | Leader key at the fish prompt: <kbd>Ctrl</kbd>+<kbd>Space</kbd>, then `c` Claude, `r`/`C` resume/continue Claude, `e` Emacs, `o` file manager, `g` git status, `z` jump to a folder, `?` list. Git abbreviations (`gs`, `gc`, `gcm`, `gp`, `gl`…). <kbd>Ctrl</kbd>+<kbd>L</kbd> clears the screen, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> in Ghostty also wipes the scrollback | configured |
+| Shell shortcuts | Leader key at the fish prompt: <kbd>Ctrl</kbd>+<kbd>Space</kbd>, then `c` Claude, `r`/`C` resume/continue Claude, `e` Emacs, `o` file manager, `g` git status, `z` jump to a folder, `?` list. Git abbreviations (`gs`, `gc`, `gcm`, `gp`, `gl`…). <kbd>Ctrl</kbd>+<kbd>L</kbd> clears the screen | configured |
 | Font | [JetBrains Mono Nerd Font](https://www.nerdfonts.com/) | installed |
 | Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook | active |
 
