@@ -35,7 +35,9 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 2. clones this repo to `~/projects/dotfiles` (override with `DOTFILES_DIR`),
 3. installs the JetBrains Mono Nerd Font,
 4. links every config package into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/),
-5. makes Ghostty the default terminal (Ctrl+Alt+T).
+   plus those of an optional private repo (`PRIVATE_REPO_URL`; skipped if it cannot be cloned),
+5. makes Ghostty the default terminal (Ctrl+Alt+T),
+6. adds the presets to the app grid and binds the picker to <kbd>Super</kbd>+<kbd>W</kbd>.
 
 ## What's inside
 
@@ -46,6 +48,8 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 | Shell | [fish](https://fishshell.com/) + [Starship](https://starship.rs/) prompt | configured |
 | CLI tools | [zoxide](https://github.com/ajeetdsouza/zoxide) (`cd`), [eza](https://eza.rocks/) (`ls`), [bat](https://github.com/sharkdp/bat) (`cat`), [fzf](https://github.com/junegunn/fzf), [btop](https://github.com/aristocratos/btop) (`top`), [dust](https://github.com/bootandy/dust) (`du`), [duf](https://github.com/muesli/duf) (`df`), [tldr](https://github.com/tealdeer-rs/tealdeer), [delta](https://github.com/dandavison/delta) (git diffs), ripgrep, fd | installed |
 | Shell shortcuts | Leader key at the fish prompt: <kbd>Ctrl</kbd>+<kbd>Space</kbd>, then `c` Claude, `r`/`C` resume/continue Claude, `e` Emacs, `o` file manager, `g` git status, `z` jump to a folder, `?` list. Git abbreviations (`gs`, `gc`, `gcm`, `gp`, `gl`…). <kbd>Ctrl</kbd>+<kbd>L</kbd> clears the screen | configured |
+| Presets | `preset NAME` (or <kbd>Super</kbd>+<kbd>W</kbd>, or "Preset: …" in Activities) opens a context's apps on the current workspace: a Firefox window with its tabs, apps like Teams or VS Code, and a Ghostty window with named tmux tabs (repo, claude, ssh…). Running it again reattaches the tabs instead of duplicating them. Presets are fish scripts in `~/.config/presets`; `preset new NAME` starts one in the private repo, so work details never land here | configured |
+| Multiplexer | [tmux](https://github.com/tmux/tmux), tab bar on top in Catppuccin Mocha. In preset terminals Ghostty's tab keys (<kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Alt</kbd>+<kbd>1</kbd>…) switch tmux windows | configured |
 | Font | [JetBrains Mono Nerd Font](https://www.nerdfonts.com/) | installed |
 | Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook | active |
 
@@ -58,10 +62,16 @@ dotfiles/
 ├── emacs/
 │   └── .config/emacs/init.el   →  ~/.config/emacs/init.el
 ├── ghostty/
-│   └── .config/ghostty/config  →  ~/.config/ghostty/config
+│   ├── .config/ghostty/config  →  ~/.config/ghostty/config
+│   └── .config/ghostty/tmux    (tab keys for preset terminals)
 ├── fish/
 │   ├── .config/fish/config.fish →  ~/.config/fish/config.fish
 │   └── .config/fish/conf.d/leader.fish  (Ctrl+Space shortcuts)
+├── tmux/
+│   └── .config/tmux/tmux.conf  →  ~/.config/tmux/tmux.conf
+├── presets/
+│   ├── .config/fish/functions/preset.fish  (the `preset` command)
+│   └── .config/presets/_template.fish      (copied by `preset new`)
 ├── starship/
 │   └── .config/starship.toml   →  ~/.config/starship.toml
 ├── git/
@@ -79,6 +89,14 @@ Anything private or machine-specific (API keys, private hosts…) goes in a file
 named `local.*` or `*.local` next to the config that loads it. Those files are
 git-ignored, and a [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook
 blocks any commit that looks like it contains a secret.
+
+## Private repo
+
+Things that must not be public (work presets, private hosts…) live in a
+separate **private** repo with the same layout, cloned to
+`~/projects/dotfiles-private`. `install.sh` clones it over SSH and links each of
+its folders like the ones here; without access it just skips it. Set
+`PRIVATE_REPO_URL` to your own repo, or to nothing, when reusing this script.
 
 ## License
 

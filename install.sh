@@ -14,6 +14,11 @@ REPO_URL="https://github.com/alraro/dotfiles.git"     # clone: works without SSH
 REPO_PUSH_URL="git@github.com:alraro/dotfiles.git"    # push: over SSH
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/projects/dotfiles}"
 
+# Optional private config (work presets...). Skipped if it cannot be cloned:
+# set it empty (PRIVATE_REPO_URL= ./install.sh) or to your own repo.
+PRIVATE_REPO_URL="${PRIVATE_REPO_URL-git@github.com:alraro/dotfiles-private.git}"
+PRIVATE_DIR="${DOTFILES_PRIVATE_DIR:-$HOME/projects/dotfiles-private}"
+
 # System packages (apt).
 APT_PACKAGES=(
   git
@@ -35,6 +40,9 @@ APT_PACKAGES=(
   btop          # system monitor
   du-dust       # dust: disk usage per folder (modern du)
   duf           # free space per disk (modern df)
+  tmux          # terminal tabs of `preset`
+  zenity        # preset picker (Super+W)
+  libnotify-bin # notify-send, for "preset ready"
   fontconfig
   xz-utils
 )
@@ -47,7 +55,12 @@ STOW_PACKAGES=(
   fish
   starship
   git
+  tmux
+  presets
 )
+
+# Super+W opens the preset picker.
+PRESET_KEYBINDING="<Super>w"
 
 NERD_FONT="JetBrainsMono"
 NERD_FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${NERD_FONT}.tar.xz"
@@ -99,6 +112,30 @@ clone_repo() {
   ok "Pre-commit hook configured"
 }
 
+link_private() {
+  info "Private repo"
+  if [[ ! -d "$PRIVATE_DIR/.git" ]]; then
+    if [[ -z "$PRIVATE_REPO_URL" ]]; then
+      ok "Skipped (no PRIVATE_REPO_URL)"
+      return
+    fi
+    # BatchMode: no password prompt, just skip when there is no access.
+    if ! GIT_SSH_COMMAND="ssh -o BatchMode=yes" \
+        git clone -q "$PRIVATE_REPO_URL" "$PRIVATE_DIR" 2>/dev/null; then
+      ok "Skipped (cannot clone $PRIVATE_REPO_URL)"
+      return
+    fi
+    ok "Cloned into $PRIVATE_DIR"
+  fi
+  # Every top-level folder is a Stow package, like in this repo.
+  local dir
+  for dir in "$PRIVATE_DIR"/*/; do
+    [[ -d "$dir" ]] || continue
+    stow --dir="$PRIVATE_DIR" --target="$HOME" --no-folding --restow "$(basename "$dir")"
+    ok "$(basename "$dir") (private)"
+  done
+}
+
 install_font() {
   info "Fonts"
   if fc-list | grep -qi "${NERD_FONT} Nerd Font"; then
@@ -146,6 +183,41 @@ set_default_terminal() {
   ok "Ghostty"
 }
 
+setup_presets() {
+  info "Presets"
+  fish -c 'preset sync'
+  ok "App grid entries for ~/.config/presets"
+
+  command -v gsettings >/dev/null || { ok "No GNOME: skipped the shortcut"; return; }
+  local schema="org.gnome.settings-daemon.plugins.media-keys"
+  local path="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/preset/"
+  local list
+  list="$(gsettings get "$schema" custom-keybindings)"
+  if [[ "$list" != *"'$path'"* ]]; then
+    if [[ "$list" == "@as []" || "$list" == "[]" ]]; then
+      list="['$path']"
+    else
+      list="${list%]}, '$path']"
+    fi
+    gsettings set "$schema" custom-keybindings "$list"
+  fi
+  local key="$schema.custom-keybinding:$path"
+  gsettings set "$key" name "Preset picker"
+  gsettings set "$key" command "fish -c preset"
+  gsettings set "$key" binding "$PRESET_KEYBINDING"
+  ok "Shortcut ${PRESET_KEYBINDING}"
+}
+
+configure_gnome() {
+  info "GNOME"
+  command -v gsettings >/dev/null || { ok "No GNOME: skipped"; return; }
+  # Dock and Alt+Tab show only the current workspace's windows, so clicking
+  # an app never jumps to another workspace (it opens a window here instead).
+  gsettings set org.gnome.shell.extensions.dash-to-dock isolate-workspaces true
+  gsettings set org.gnome.shell.app-switcher current-workspace-only true
+  ok "Dock and Alt+Tab per workspace"
+}
+
 update_tldr() {
   info "tldr pages"
   tldr --update >/dev/null
@@ -159,7 +231,10 @@ main() {
   clone_repo
   install_font
   link_configs
+  link_private
   set_default_terminal
+  configure_gnome
+  setup_presets
   info "Done."
 }
 
