@@ -14,4 +14,13 @@ if status is-interactive
     alias top btop
     alias du dust
     alias df duf
+
+    # Enter on an empty line does nothing, like ctrl-c, instead of drawing a new prompt.
+    function __enter_unless_empty
+        set -l line (commandline | string collect)
+        if commandline --paging-mode; or string trim -- "$line" | string length -q
+            commandline -f execute
+        end
+    end
+    bind enter __enter_unless_empty
 end
