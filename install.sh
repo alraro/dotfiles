@@ -24,11 +24,12 @@ APT_PACKAGES=(
   git
   curl
   stow          # symlinks each config package into $HOME
-  emacs-pgtk    # Emacs with native Wayland (pure GTK) support
   ghostty       # terminal emulator
   gitleaks      # secret scanner used by the pre-commit hook
-  ripgrep       # fast grep, used by Emacs (consult-ripgrep)
-  fd-find       # fast find, used by Emacs (consult-fd)
+  ripgrep       # fast grep (rg)
+  fd-find       # fast find (binary: fdfind)
+  build-essential # gcc, g++, make; Rust also needs the linker
+  clangd        # C/C++ language server, used by the VS Code extension
   fish          # interactive shell, launched by Ghostty
   starship      # prompt
   zoxide        # smarter cd (z)
@@ -48,9 +49,8 @@ APT_PACKAGES=(
 )
 
 # Config packages: top-level folders of this repo, each one mirroring $HOME.
-# e.g. emacs/.config/emacs/init.el  ->  ~/.config/emacs/init.el
+# e.g. tmux/.config/tmux/tmux.conf  ->  ~/.config/tmux/tmux.conf
 STOW_PACKAGES=(
-  emacs
   ghostty
   fish
   starship
@@ -89,8 +89,7 @@ install_apt_packages() {
   if ((${#missing[@]})); then
     info "Installing: ${missing[*]}"
     sudo apt-get update -qq
-    # --no-install-recommends: otherwise emacs-bin-common -> mailutils pulls in
-    # a full mail server (postfix) with an interactive setup dialog.
+    # --no-install-recommends: only what is listed above, no surprise extras.
     sudo apt-get install -y --no-install-recommends "${missing[@]}"
   fi
   ok "All system packages present"
@@ -136,6 +135,20 @@ link_private() {
   done
 }
 
+install_rust() {
+  info "Rust"
+  # rustup may not be in PATH yet: a fresh install only affects new shells.
+  local rustup="$HOME/.cargo/bin/rustup"
+  [[ -x "$rustup" ]] || rustup="$(command -v rustup || true)"
+  if [[ -z "$rustup" ]]; then
+    curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y
+    rustup="$HOME/.cargo/bin/rustup"
+  fi
+  # Language server and the std sources it needs. No-op when already there.
+  "$rustup" component add rust-analyzer rust-src
+  ok "Toolchain and rust-analyzer"
+}
+
 install_font() {
   info "Fonts"
   if fc-list | grep -qi "${NERD_FONT} Nerd Font"; then
@@ -157,12 +170,6 @@ link_configs() {
   if ((${#STOW_PACKAGES[@]} == 0)); then
     ok "Nothing to link yet"
     return
-  fi
-  # Emacs prefers ~/.emacs.d over ~/.config/emacs. A bare ~/.emacs.d (just
-  # caches from running Emacs before this config existed) would hide ours.
-  if [[ -d "$HOME/.emacs.d" && ! -e "$HOME/.emacs.d/init.el" ]]; then
-    mv "$HOME/.emacs.d" "$HOME/.emacs.d.bak.$(date +%s)"
-    ok "Moved stale ~/.emacs.d out of the way"
   fi
   for pkg in "${STOW_PACKAGES[@]}"; do
     # --no-folding: link individual files, so runtime state (packages,
@@ -229,6 +236,7 @@ main() {
   install_apt_packages
   update_tldr
   clone_repo
+  install_rust
   install_font
   link_configs
   link_private

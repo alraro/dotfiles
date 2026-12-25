@@ -1,6 +1,6 @@
 # Leader-key shortcuts at the fish prompt: press ctrl-space, release, then a key.
 # They only exist in fish's line editor, so programs running in the terminal
-# (claude, emacs -nw, btop...) keep ctrl-space for themselves.
+# (claude, tmux, btop...) keep ctrl-space for themselves.
 status is-interactive; or return
 
 # Key, command, description. Edit this list to add shortcuts.
@@ -9,7 +9,7 @@ set -g __leader_cmds \
     claude \
     'claude --resume' \
     'claude --continue' \
-    'emacsclient -c -n -a "" .' \
+    'code .' \
     'xdg-open .' \
     'git status' \
     cdi
@@ -17,7 +17,7 @@ set -g __leader_descs \
     'Claude' \
     'Claude: pick a previous session' \
     'Claude: continue the last session' \
-    'Emacs (GUI) in this folder' \
+    'VS Code in this folder' \
     'Open this folder in the file manager' \
     'git status' \
     'Jump to a folder (zoxide)'
