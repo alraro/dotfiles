@@ -29,7 +29,7 @@ APT_PACKAGES=(
   ripgrep       # fast grep (rg)
   fd-find       # fast find (binary: fdfind)
   build-essential # gcc, g++, make; Rust also needs the linker
-  clangd        # C/C++ language server, used by the VS Code extension
+  clangd-22     # C/C++ language server; VS Code needs "clangd.path": "/usr/bin/clangd-22"
   fish          # interactive shell, launched by Ghostty
   starship      # prompt
   zoxide        # smarter cd (z)

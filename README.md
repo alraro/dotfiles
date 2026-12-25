@@ -44,7 +44,7 @@ The script is **idempotent** — re-run it any time to pick up new packages or c
 | Component | Choice | Status |
 | --- | --- | --- |
 | Editor | [VS Code](https://code.visualstudio.com/) | installed by hand, not by the script |
-| Languages | C/C++: build-essential, [clangd](https://clangd.llvm.org/). Rust: [rustup](https://rustup.rs/), [rust-analyzer](https://rust-analyzer.github.io/) | installed |
+| Languages | C/C++: build-essential, [clangd](https://clangd.llvm.org/) 22 (set `"clangd.path": "/usr/bin/clangd-22"` in VS Code). Rust: [rustup](https://rustup.rs/), [rust-analyzer](https://rust-analyzer.github.io/) | installed |
 | Terminal | [Ghostty](https://ghostty.org/) | configured |
 | Shell | [fish](https://fishshell.com/) + [Starship](https://starship.rs/) prompt | configured |
 | CLI tools | [zoxide](https://github.com/ajeetdsouza/zoxide) (`cd`), [eza](https://eza.rocks/) (`ls`), [bat](https://github.com/sharkdp/bat) (`cat`), [fzf](https://github.com/junegunn/fzf), [btop](https://github.com/aristocratos/btop) (`top`), [dust](https://github.com/bootandy/dust) (`du`), [duf](https://github.com/muesli/duf) (`df`), [tldr](https://github.com/tealdeer-rs/tealdeer), [delta](https://github.com/dandavison/delta) (git diffs), ripgrep, fd | installed |
